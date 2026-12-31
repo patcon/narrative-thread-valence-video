@@ -1,0 +1,559 @@
+[
+ {
+  "i": 0,
+  "start": 293.1,
+  "end": 301.6,
+  "moments": [
+   0
+  ],
+  "lines": [
+   {
+    "speaker": "Newman",
+    "text": "So let me put a quote to you from the book. Well, you say there are whole disciplines in universities forthrightly hostile towards men."
+   }
+  ]
+ },
+ {
+  "i": 1,
+  "start": 301.6,
+  "end": 315.1,
+  "moments": [
+   1
+  ],
+  "lines": [
+   {
+    "speaker": "Newman",
+    "text": "These are the areas of study dominated by the postmodern stroke neo-Marxist claim that Western culture in particular is an oppressive structure created by white men to dominate and exclude women. But then I want to put—"
+   }
+  ]
+ },
+ {
+  "i": 2,
+  "start": 315.1,
+  "end": 324.3,
+  "moments": [
+   2,
+   3
+  ],
+  "lines": [
+   {
+    "speaker": "Peterson",
+    "text": "Minorities, too."
+   },
+   {
+    "speaker": "Newman",
+    "text": "Okay, but I want to put to you that here in the UK, for example, let's say that as an example, the gender pay gap stands at just over 9%."
+   }
+  ]
+ },
+ {
+  "i": 3,
+  "start": 324.3,
+  "end": 342.8,
+  "moments": [
+   4,
+   5
+  ],
+  "lines": [
+   {
+    "speaker": "Newman",
+    "text": "You've got women at the BBC recently saying that the broadcaster is illegally paying them less than men to do the same job. You've got only seven women running the top FTSE 100 companies. Hum, so it seems to a lot of women that they're still being dominated and excluded, to quote your words back to you."
+   }
+  ]
+ },
+ {
+  "i": 4,
+  "start": 342.8,
+  "end": 355.5,
+  "moments": [
+   6,
+   7
+  ],
+  "lines": [
+   {
+    "speaker": "Peterson",
+    "text": "It does seem that way, but multivariate analysis of the pay gap indicate that it doesn't exist."
+   },
+   {
+    "speaker": "Newman",
+    "text": "Nine percent pay gap, that's a gap between median hourly earnings between men and women."
+   }
+  ]
+ },
+ {
+  "i": 5,
+  "start": 355.5,
+  "end": 365.2,
+  "moments": [
+   8
+  ],
+  "lines": [
+   {
+    "speaker": "Peterson",
+    "text": "Yeah, but there's multiple reasons for that. One of them is gender, but it's not the only reason. Like, if you're a social scientist worth, worth your salt, you never do a univariate analysis."
+   }
+  ]
+ },
+ {
+  "i": 6,
+  "start": 365.2,
+  "end": 376.1,
+  "moments": [
+   9
+  ],
+  "lines": [
+   {
+    "speaker": "Peterson",
+    "text": "Like, you say, well, women in aggregate are paid less than men. Okay, well, then we break it down by age, we break it down by occupation, we break it down by interest, we break it down by personality."
+   }
+  ]
+ },
+ {
+  "i": 7,
+  "start": 376.1,
+  "end": 385.8,
+  "moments": [
+   10
+  ],
+  "lines": [
+   {
+    "speaker": "Newman",
+    "text": "But you're saying basically it doesn't matter if women aren't getting to the top, because that's what's skewing that gender pay gap, isn't it? You're saying, well, that's just a fact, not necessarily going to get to the top."
+   }
+  ]
+ },
+ {
+  "i": 8,
+  "start": 385.8,
+  "end": 395.6,
+  "moments": [
+   11,
+   12
+  ],
+  "lines": [
+   {
+    "speaker": "Peterson",
+    "text": "No, I'm not saying it doesn't matter, either. I'm saying there are multiple reasons for it."
+   },
+   {
+    "speaker": "Newman",
+    "text": "Yeah, but why should women put up with those reasons? Why shouldn't women—"
+   }
+  ]
+ },
+ {
+  "i": 9,
+  "start": 395.6,
+  "end": 405.9,
+  "moments": [
+   13
+  ],
+  "lines": [
+   {
+    "speaker": "Peterson",
+    "text": "I'm not saying they should put up with it. I'm saying that the claim that the wage gap between men and women is only due to sex is wrong, and it is wrong."
+   }
+  ]
+ },
+ {
+  "i": 10,
+  "start": 405.9,
+  "end": 423.7,
+  "moments": [
+   14,
+   15
+  ],
+  "lines": [
+   {
+    "speaker": "Peterson",
+    "text": "There's no doubt about that. The multivariate analysis have been done. Multivari—"
+   },
+   {
+    "speaker": "Newman",
+    "text": "I'm saying that nine percent pay gap exists. That's a gap between men and women. I'm not saying why it exists, but it exists. Now, if you're a woman, that seems pretty unfair."
+   }
+  ]
+ },
+ {
+  "i": 11,
+  "start": 423.7,
+  "end": 433.5,
+  "moments": [
+   16,
+   17,
+   18,
+   19
+  ],
+  "lines": [
+   {
+    "speaker": "Peterson",
+    "text": "You have to say why it exists."
+   },
+   {
+    "speaker": "Newman",
+    "text": "But do you agree that it's unfair if you're a woman—"
+   },
+   {
+    "speaker": "Peterson",
+    "text": "Not necessarily."
+   },
+   {
+    "speaker": "Newman",
+    "text": "And on average you're getting paid nine percent less than a man. That's not fair, is it?"
+   }
+  ]
+ },
+ {
+  "i": 12,
+  "start": 433.5,
+  "end": 451.8,
+  "moments": [
+   20,
+   21
+  ],
+  "lines": [
+   {
+    "speaker": "Peterson",
+    "text": "It depends on why it's happening. I can give you an example. Okay, there's a personality trait known as agreeableness. Agreeable people are compassionate and polite, and agreeable people get paid less than disagree— less agreeable people for the same job. Women are more agreeable than men."
+   }
+  ]
+ },
+ {
+  "i": 13,
+  "start": 451.8,
+  "end": 462.9,
+  "moments": [
+   22,
+   23,
+   24
+  ],
+  "lines": [
+   {
+    "speaker": "Newman",
+    "text": "Again, a vast generalization. Agreeable is—"
+   },
+   {
+    "speaker": "Peterson",
+    "text": "That's true, but that's right. And some women get paid more than men."
+   },
+   {
+    "speaker": "Newman",
+    "text": "So you were saying that, by and large, women are too agreeable to get the pay raises."
+   }
+  ]
+ },
+ {
+  "i": 14,
+  "start": 462.9,
+  "end": 474.4,
+  "moments": [
+   25
+  ],
+  "lines": [
+   {
+    "speaker": "Peterson",
+    "text": "I see. So I'm saying that that's one component of a multivariate equation that predicts salary. It accounts for maybe five percent of the variance, something like that."
+   }
+  ]
+ },
+ {
+  "i": 15,
+  "start": 474.4,
+  "end": 488.4,
+  "moments": [
+   26,
+   27
+  ],
+  "lines": [
+   {
+    "speaker": "Peterson",
+    "text": "So you need about the other twenty, you need about another eighteen factors, one of which is gender. And there is prejudice, there's no doubt about that. But it accounts for a much smaller proportion of the variance in the pay gap than the radical feminists claim."
+   }
+  ]
+ },
+ {
+  "i": 16,
+  "start": 488.4,
+  "end": 499.3,
+  "moments": [
+   28
+  ],
+  "lines": [
+   {
+    "speaker": "Newman",
+    "text": "Okay, so rather than denying the pay gap exists, which is what you did at the beginning of this conversation, shouldn't you say to women, rather than being agreeable and not asking for a pay rise, go and ask for a pay raise, make yourself disagreeable with your boss?"
+   }
+  ]
+ },
+ {
+  "i": 17,
+  "start": 499.3,
+  "end": 509.6,
+  "moments": [
+   29
+  ],
+  "lines": [
+   {
+    "speaker": "Peterson",
+    "text": "Oh, definitely, there's that. But I also didn't deny it existed, I denied it existed because of gender. Okay, because I'm very, very, very careful with my words."
+   }
+  ]
+ },
+ {
+  "i": 18,
+  "start": 509.6,
+  "end": 520.2,
+  "moments": [
+   30
+  ],
+  "lines": [
+   {
+    "speaker": "Newman",
+    "text": "So the pay gap exists, you accept that. But you're saying— I mean, the pay gap between men and women exists, you're saying it's not because of gender, it's because women are too agreeable to ask for pay rises."
+   }
+  ]
+ },
+ {
+  "i": 19,
+  "start": 520.2,
+  "end": 535.7,
+  "moments": [
+   31,
+   32,
+   33,
+   34,
+   35
+  ],
+  "lines": [
+   {
+    "speaker": "Peterson",
+    "text": "Certainly one of the reasons."
+   },
+   {
+    "speaker": "Newman",
+    "text": "Okay, one of the reasons. So why not get them to ask for a pay rise?"
+   },
+   {
+    "speaker": "Peterson",
+    "text": "I've done that many, many times in my career."
+   },
+   {
+    "speaker": "Newman",
+    "text": "And they just don't, so—"
+   },
+   {
+    "speaker": "Peterson",
+    "text": "Oh, they do it all the time. You can see, so one of the things that you do as a clinical psychologist is, um, assertiveness training."
+   }
+  ]
+ },
+ {
+  "i": 20,
+  "start": 535.7,
+  "end": 547.8,
+  "moments": [
+   36
+  ],
+  "lines": [
+   {
+    "speaker": "Peterson",
+    "text": "So you might say, often you treat people for anxiety, you treat them for depression, and you— and maybe the next most common category after that would be assertiveness training."
+   }
+  ]
+ },
+ {
+  "i": 21,
+  "start": 547.8,
+  "end": 556.5,
+  "moments": [
+   37
+  ],
+  "lines": [
+   {
+    "speaker": "Peterson",
+    "text": "And so I've had many, many women, extraordinarily competent women, in my clinical and consulting practice, and we put together strategies for their career development"
+   }
+  ]
+ },
+ {
+  "i": 22,
+  "start": 556.5,
+  "end": 566,
+  "moments": [
+   38
+  ],
+  "lines": [
+   {
+    "speaker": "Peterson",
+    "text": "that involved continual pushing, competing for higher wages, and often tripled their wages within a five-year period. Of course."
+   }
+  ]
+ },
+ {
+  "i": 23,
+  "start": 566,
+  "end": 576.1,
+  "moments": [
+   39
+  ],
+  "lines": [
+   {
+    "speaker": "Newman",
+    "text": "So do you— do you agree that you would be happy if that pay gap was eliminated completely? Because that's all the radical feminists are saying."
+   }
+  ]
+ },
+ {
+  "i": 24,
+  "start": 576.1,
+  "end": 585.4,
+  "moments": [
+   40,
+   41
+  ],
+  "lines": [
+   {
+    "speaker": "Peterson",
+    "text": "It would depend on how it was eradicated and how the, how the, how the disappearance of it was measured."
+   },
+   {
+    "speaker": "Newman",
+    "text": "And you're saying if at the cost of men, that's a problem."
+   }
+  ]
+ },
+ {
+  "i": 25,
+  "start": 585.4,
+  "end": 594.5,
+  "moments": [
+   42,
+   43
+  ],
+  "lines": [
+   {
+    "speaker": "Peterson",
+    "text": "Oh, there's all sorts of things that it could be at the cost of. It could even be at the cost of women's own interests. So—"
+   },
+   {
+    "speaker": "Newman",
+    "text": "Because they might not be happy if they got equal pay."
+   }
+  ]
+ },
+ {
+  "i": 26,
+  "start": 594.5,
+  "end": 605.9,
+  "moments": [
+   44,
+   45,
+   46
+  ],
+  "lines": [
+   {
+    "speaker": "Peterson",
+    "text": "No, because it might interfere with other things that are causing the pay gap that women are choosing to do."
+   },
+   {
+    "speaker": "Newman",
+    "text": "Like having children?"
+   },
+   {
+    "speaker": "Peterson",
+    "text": "Well, or choosing careers that actually happen to be paid less, which women do a lot of."
+   }
+  ]
+ },
+ {
+  "i": 27,
+  "start": 605.9,
+  "end": 615.8,
+  "moments": [
+   47,
+   48,
+   49
+  ],
+  "lines": [
+   {
+    "speaker": "Newman",
+    "text": "But why shouldn't women have the right to choose not to have children, or the right to choose those demanding—"
+   },
+   {
+    "speaker": "Peterson",
+    "text": "Because they can. Yeah, that's fine."
+   },
+   {
+    "speaker": "Newman",
+    "text": "But you're saying that makes them unhappy, by and large."
+   }
+  ]
+ },
+ {
+  "i": 28,
+  "start": 615.8,
+  "end": 629.1,
+  "moments": [
+   50,
+   51,
+   52
+  ],
+  "lines": [
+   {
+    "speaker": "Peterson",
+    "text": "I'm saying that that— no, I'm not saying that. I'm— I— and I actually haven't said that so far."
+   },
+   {
+    "speaker": "Newman",
+    "text": "You're saying it makes them miserable."
+   },
+   {
+    "speaker": "Peterson",
+    "text": "No, I said what was making them miserable was having part— was having weak partners. That makes them miserable."
+   }
+  ]
+ },
+ {
+  "i": 29,
+  "start": 629.1,
+  "end": 638.8,
+  "moments": [
+   53
+  ],
+  "lines": [
+   {
+    "speaker": "Peterson",
+    "text": "Right, I would say that many women around the age of, I would say between 28 and 32, have a career-family crisis that they have to deal with."
+   }
+  ]
+ },
+ {
+  "i": 30,
+  "start": 638.8,
+  "end": 648.9,
+  "moments": [
+   54
+  ],
+  "lines": [
+   {
+    "speaker": "Peterson",
+    "text": "And I think that's partly because of the foreshortened timeframe that women have to contend with. Like, women have to get the major pieces of their life put together faster than men,"
+   }
+  ]
+ },
+ {
+  "i": 31,
+  "start": 648.9,
+  "end": 666.7,
+  "moments": [
+   55,
+   56
+  ],
+  "lines": [
+   {
+    "speaker": "Peterson",
+    "text": "which is also partly why men aren't under so much pressure to grow up. So because for the typical woman, she has to have her career and family in order pretty much by the time she's 35, because otherwise the options start to run out. And so that puts a tremendous amount of stress on women, especially at the end of their 20s."
+   }
+  ]
+ }
+]

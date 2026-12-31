@@ -1,2 +1,3 @@
-data/source/*.mp4
 node_modules/
+data/source/*.mp4
+data/embeddings-*.json

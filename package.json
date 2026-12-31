@@ -1,0 +1,14 @@
+{
+  "name": "narrative-thread-valence-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "embed": "node scripts/embed.mjs",
+    "layout": "node scripts/layout.mjs",
+    "traces": "node scripts/traces.mjs"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^3.8.1",
+    "umap-js": "^1.4.0"
+  }
+}
