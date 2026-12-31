@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --ground: #05060a; --ink: #e9edf5; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #thread-canvas { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+      .footage { position: absolute; left: 96px; top: 630px; width: 640px; height: 360px; border-radius: 10px; z-index: 2; }
+      #note { position: absolute; right: 96px; top: 64px; z-index: 3; color: var(--ink); opacity: 0.7; font-family: Inter, sans-serif; font-size: 28px; font-weight: 400; text-align: right; }
+      .label { position: absolute; right: 96px; top: 116px; z-index: 3; color: var(--ink); font-family: Inter, sans-serif; font-size: 44px; font-weight: 700; text-align: right; }
+      #legend { position: absolute; left: 96px; top: 64px; z-index: 3; color: var(--ink); font-family: Inter, sans-serif; font-size: 25px; line-height: 30px; font-weight: 400; display: flex; flex-direction: column; gap: 6px; }
+      #legend span::before { content: ""; display: inline-block; width: 18px; height: 18px; border-radius: 50%; margin-right: 12px; background: var(--c); }
+      #legend .head { font-size: 21px; opacity: 0.7; }
+      #legend .row { display: flex; gap: 32px; }
+      #legend .gap { height: 6px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="152" data-fps="25" data-width="1920" data-height="1080">
+      <canvas id="thread-canvas" width="1920" height="1080"></canvas>
+      <video id="footage-0" class="clip footage" src="assets/excerpt.mp4" data-start="0" data-duration="38" data-media-start="0" data-track-index="1" muted data-playback-rate="10" playsinline></video>
+      <video id="footage-1" class="clip footage" src="assets/excerpt.mp4" data-start="38" data-duration="38" data-media-start="0" data-track-index="1" muted data-playback-rate="10" playsinline></video>
+      <video id="footage-2" class="clip footage" src="assets/excerpt.mp4" data-start="76" data-duration="38" data-media-start="0" data-track-index="1" muted data-playback-rate="10" playsinline></video>
+      <video id="footage-3" class="clip footage" src="assets/excerpt.mp4" data-start="114" data-duration="38" data-media-start="0" data-track-index="1" muted data-playback-rate="10" playsinline></video>
+      <div id="transcript" class="clip" data-start="0" data-duration="152" data-track-index="5"></div>
+      <audio id="sound" src="assets/sound-test-07-thinking-rates-faint.m4a" data-start="0" data-duration="152" data-track-index="6" data-volume="0.8"></audio>
+      <div id="legend" class="clip" data-start="0" data-duration="152" data-track-index="2">
+        <div class="head">Spoken narrative</div>
+        <div class="row"><span style="--c: #ffa033">Newman</span><span style="--c: #40b3ff">Peterson</span></div>
+        <div class="gap"></div><div class="head">Inner narratives of listener groups</div>
+        <span style="--c: #a680ff">Evidence-minded progressives</span>
+        <span style="--c: #ff4da6">Newman's supporters</span>
+        <span style="--c: #4de673">Peterson's supporters</span>
+        <span style="--c: #ffe64d">Women weighing career and family</span>
+      </div>
+      <div id="note" class="clip" data-start="0" data-duration="152" data-track-index="3">Real embeddings · thinking rates · footage at 10× speed</div>
+      <div id="label-0" class="clip label" data-start="0" data-duration="38" data-track-index="4">1× · one thought per moment</div>
+      <div id="label-1" class="clip label" data-start="38" data-duration="38" data-track-index="4">4×</div>
+      <div id="label-2" class="clip label" data-start="76" data-duration="38" data-track-index="4">16×</div>
+      <div id="label-3" class="clip label" data-start="114" data-duration="38" data-track-index="4">16× · all four listener groups</div>
+    </div>
+    <script src="lib/data-threads-stream.js"></script>
+    <script>window.__CFG = {"segments":[{"from":0,"to":38,"sourceStart":291,"rate":10,"threads":["spoken","follows-the-data@1"],"label":"1× · one thought per moment","inner":0.25},{"from":38,"to":76,"sourceStart":291,"rate":10,"threads":["spoken","follows-the-data@4"],"label":"4×","inner":0.25},{"from":76,"to":114,"sourceStart":291,"rate":10,"threads":["spoken","follows-the-data@16"],"label":"16×","inner":0.18},{"from":114,"to":152,"sourceStart":291,"rate":10,"threads":["spoken","with-her@16","with-him@16","follows-the-data@16","lives-it@16"],"label":"16× · all four listener groups","inner":0.1}],"bloom":0.35};</script>
+    <script src="lib/threads.js"></script>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "test-06-personas-1x-faint",
+  "mode": "stream",
+  "note": "Real embeddings · four listener groups at 1× · footage at 8× speed",
+  "bloom": 0.35,
+  "inner": 0.25,
+  "segments": [
+    { "seconds": 47, "rate": 8, "threads": ["spoken", "with-her@1", "with-him@1", "follows-the-data@1", "lives-it@1"] }
+  ]
+}

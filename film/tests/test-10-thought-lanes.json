@@ -1,0 +1,37 @@
+{
+  "name": "test-10-thought-lanes",
+  "mode": "stream",
+  "note": "Real embeddings · four listener groups at 1× · footage at 8× speed",
+  "bloom": 0.35,
+  "inner": 0.25,
+  "segments": [
+    {
+      "seconds": 47,
+      "rate": 8,
+      "threads": [
+        "spoken",
+        "with-her@1",
+        "with-him@1",
+        "follows-the-data@1",
+        "lives-it@1"
+      ]
+    }
+  ],
+  "finale": {
+    "label": "The same conversation, with more thinking",
+    "stages": [
+      {
+        "rate": 1,
+        "inner": 0.25
+      },
+      {
+        "rate": 4,
+        "inner": 0.18
+      },
+      {
+        "rate": 16,
+        "inner": 0.07
+      }
+    ]
+  }
+}

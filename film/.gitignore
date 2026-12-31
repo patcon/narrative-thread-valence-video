@@ -4,3 +4,4 @@ assets/*.mp4
 .hyperframes/
 lib/
 out/
+assets/sound-*

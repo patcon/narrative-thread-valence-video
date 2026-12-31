@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Thread viewer</title>
+    <!-- Open this file directly in a browser. Built by `pnpm run build`; data from scripts/layout.mjs. -->
+    <style>
+      * { box-sizing: border-box; margin: 0; }
+      body { height: 100vh; display: flex; flex-direction: column; background: #05060a; color: #e9edf5; font: 14px/1.4 Inter, system-ui, sans-serif; }
+      #stage { flex: 1; min-height: 0; display: grid; place-items: center; container-type: size; }
+      #picture { position: relative; aspect-ratio: 16 / 9; width: min(100cqw, 100cqh * 16 / 9); }
+      #thread-canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+      #thread-canvas:active { cursor: grabbing; }
+      #overlay { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; pointer-events: none; }
+      #footage { position: absolute; left: 96px; top: 356px; width: 640px; border-radius: 10px; }
+      #source-link { position: absolute; left: 96px; top: 356px; width: 640px; height: 360px; border-radius: 10px; border: 2px solid #3a4154; background: #11141c; color: inherit; font-size: 32px; display: grid; place-content: center; text-align: center; gap: 12px; pointer-events: auto; }
+      #source-link small { font-size: 20px; opacity: 0.7; }
+      #source-link[hidden] { display: none; }
+      #help { position: absolute; right: 2%; top: 2%; opacity: 0.6; pointer-events: none; }
+      #bar { padding: 12px 20px; background: #11141c; display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+      #bar > div { display: flex; gap: 8px; align-items: center; }
+      #scrub { flex: 1 1 100%; }
+      #time { flex: 1; }
+      label { display: inline-flex; gap: 6px; align-items: center; }
+      input { accent-color: #40b3ff; }
+      button, select, textarea { font: inherit; color: inherit; background: #232836; border: 1px solid #3a4154; border-radius: 6px; padding: 4px 10px; }
+      #play { width: 72px; }
+      #pose { width: 330px; height: 30px; resize: none; white-space: nowrap; overflow: hidden; font: 12px/20px ui-monospace, monospace; }
+      .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--c); }
+      output { font-variant-numeric: tabular-nums; min-width: 32px; }
+    </style>
+  </head>
+  <body>
+    <div id="stage">
+      <div id="picture">
+        <canvas id="thread-canvas" width="1920" height="1080"></canvas>
+        <div id="overlay">
+          <video id="footage" src="assets/excerpt.mp4" muted playsinline preload="auto"></video>
+          <a id="source-link" href="https://www.youtube.com/watch?v=aMcjxSThD54" target="_blank" rel="noopener" hidden>Watch this moment on YouTube<small>Channel 4 News: Cathy Newman interviews Jordan Peterson</small></a>
+          <div id="transcript"></div>
+          <canvas id="ticker"></canvas>
+        </div>
+        <div id="help">Drag to orbit · scroll to zoom · shift-drag to pan · space to play</div>
+      </div>
+    </div>
+    <div id="bar">
+      <div id="scrub"><button id="play">Play</button><input id="time" type="range" min="0" max="378" step="0.1" value="0" aria-label="Time" /><output id="clock">0:00</output></div>
+      <div><label>Speed <select id="speed"><option value="1">1× (sound)</option><option value="4">4×</option><option value="8" selected>8×</option></select></label></div>
+      <div><label>Thoughts <select id="rate"><option value="1">1×</option><option value="4">4×</option><option value="16">16×</option></select></label></div>
+      <div>Spoken narrative: <span class="dot" style="--c: #ff8522"></span>Newman <span class="dot" style="--c: #40b3ff"></span>Peterson</div>
+      <div>Inner thoughts of listener groups (simulated):
+        <label><input type="checkbox" name="persona" value="with-her" checked /><span class="dot" style="--c: #ff4da6"></span>Newman's supporters</label>
+        <label><input type="checkbox" name="persona" value="with-him" checked /><span class="dot" style="--c: #4de673"></span>Peterson's supporters</label>
+        <label><input type="checkbox" name="persona" value="follows-the-data" checked /><span class="dot" style="--c: #a680ff"></span>Evidence-minded progressives</label>
+        <label><input type="checkbox" name="persona" value="lives-it" checked /><span class="dot" style="--c: #f4f4f4"></span>Women weighing career and family</label>
+      </div>
+      <div><label>Inner opacity <input id="inner" type="range" min="0" max="1" step="0.01" value="0.32" /></label><output id="inner-value"></output></div>
+      <div><label>Bloom <input id="bloom" type="range" min="0" max="1" step="0.01" value="0.35" /></label><output id="bloom-value"></output></div>
+      <div><label><input id="drift" type="checkbox" />Slow drift</label><button id="reset">Reset camera</button><button id="copy">Copy camera</button><textarea id="pose" readonly aria-label="Camera settings"></textarea></div>
+    </div>
+    <script>
+      // viewer.html?map=stream, ?map=expanded or ?map=before4 shows another layout from scripts/layout.mjs
+      const map = new URLSearchParams(location.search).get('map') ?? 'unnamed';
+      document.write(`<script src="lib/data-threads-${map.replace(/[^a-z0-9-]/gi, '')}.js"><\/script>`);
+    </script>
+    <script src="lib/viewer.js"></script>
+  </body>
+</html>

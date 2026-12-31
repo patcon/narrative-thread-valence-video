@@ -1,0 +1,14 @@
+{
+  "name": "test-07-thinking-rates-faint",
+  "mode": "stream",
+  "note": "Real embeddings · thinking rates · footage at 10× speed",
+  "bloom": 0.35,
+  "ticks": true,
+  "inner": 0.25,
+  "segments": [
+    { "seconds": 38, "rate": 10, "label": "1× · one thought per moment", "threads": ["spoken", "follows-the-data@1"] },
+    { "seconds": 38, "rate": 10, "label": "4×", "threads": ["spoken", "follows-the-data@4"] },
+    { "seconds": 38, "rate": 10, "label": "16×", "inner": 0.18, "threads": ["spoken", "follows-the-data@16"] },
+    { "seconds": 38, "rate": 10, "label": "16× · all four listener groups", "inner": 0.1, "threads": ["spoken", "with-her@16", "with-him@16", "follows-the-data@16", "lives-it@16"] }
+  ]
+}
