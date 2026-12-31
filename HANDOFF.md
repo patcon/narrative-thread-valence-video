@@ -4,7 +4,7 @@
 
 ## Current state
 
-The planning interview is finished and the plan is in `PLAN.md`. Build steps 1 and 2 are done as tests; step 3 (the seven beats) has not started. The project is public at `patcon/narrative-thread-valence-video`; the viewer is on its GitHub Pages site (branch `gh-pages`, built by `scripts/publish-viewer.sh`) without the footage, which is not public. Git ignores these files: videos, embeddings, `film/lib/`, `film/out/` and `node_modules`.
+The planning interview is finished and the plan is in `PLAN.md`. Build steps 1 and 2 are done as tests; step 3 (the seven beats) has not started. The project is public at `patcon/narrative-thread-valence-video`; the viewer is on its GitHub Pages site (branch `gh-pages`, built by `scripts/publish-viewer.sh`) and plays the six-minute excerpt from the public R2 bucket `narrative-thread-clip` (the user's Cloudflare account). Google Drive was tried and refuses playback from other sites. If the clip is unavailable the viewer runs on a silent clock with a YouTube link. Git ignores these files: videos, embeddings, `film/lib/`, `film/out/` and `node_modules`.
 
 What works:
 

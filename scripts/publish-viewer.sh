@@ -1,11 +1,13 @@
 #!/bin/sh
-# Publishes film/viewer.html to GitHub Pages (branch gh-pages), without the footage.
+# Publishes film/viewer.html to GitHub Pages (branch gh-pages). The footage is not in the repo:
+# the page plays it from a public Cloudflare R2 bucket, narrative-thread-clip, and runs without it if that fails.
 # Usage: scripts/publish-viewer.sh, after `pnpm run build` in film/
 set -eu
+clip=https://pub-6b2a0c9630024be180b715a39a3c118e.r2.dev/excerpt.mp4
 root=$(cd "$(dirname "$0")/.." && pwd)
 site=$(mktemp -d)
 mkdir "$site/lib"
-sed 's# src="assets/excerpt.mp4"##' "$root/film/viewer.html" > "$site/index.html"
+sed "s#assets/excerpt.mp4#$clip#" "$root/film/viewer.html" > "$site/index.html"
 cp "$root/film/lib/viewer.js" "$root/film/lib/data-threads-unnamed.js" "$root/film/lib/data-threads-stream.js" "$site/lib/"
 touch "$site/.nojekyll"
 [ "${1:-}" = --dry-run ] && { echo "$site"; exit; }
