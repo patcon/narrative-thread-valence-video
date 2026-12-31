@@ -1,0 +1,9 @@
+{
+  "name": "test-04-personas-1x",
+  "mode": "stream",
+  "note": "Real embeddings · four personas at 1× · footage at 8× speed",
+  "bloom": 0.35,
+  "segments": [
+    { "seconds": 47, "rate": 8, "threads": ["spoken", "with-her@1", "with-him@1", "follows-the-data@1", "lives-it@1"] }
+  ]
+}

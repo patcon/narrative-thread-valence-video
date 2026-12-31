@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --ground: #05060a; --ink: #e9edf5; --newman: #ffa033; --peterson: #40b3ff; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #thread-canvas { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+      #footage { position: absolute; left: 96px; top: 594px; width: 640px; height: 360px; border-radius: 10px; z-index: 2; }
+      #note { position: absolute; right: 96px; top: 64px; z-index: 3; color: var(--ink); opacity: 0.7; font-family: Inter, sans-serif; font-size: 28px; font-weight: 400; text-align: right; line-height: 1.5; }
+      #legend { position: absolute; left: 96px; top: 64px; z-index: 3; color: var(--ink); font-family: Inter, sans-serif; font-size: 28px; font-weight: 400; display: flex; gap: 36px; }
+      #legend span::before { content: ""; display: inline-block; width: 18px; height: 18px; border-radius: 50%; margin-right: 12px; }
+      #legend .newman::before { background: var(--newman); }
+      #legend .peterson::before { background: var(--peterson); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-fps="25" data-width="1920" data-height="1080">
+      <canvas id="thread-canvas" width="1920" height="1080"></canvas>
+      <video id="footage" class="clip" src="assets/excerpt.mp4" data-start="0" data-duration="__DURATION__" data-track-index="1" __VIDEO_ATTRS__ playsinline></video>
+      <div id="legend" class="clip" data-start="0" data-duration="__DURATION__" data-track-index="2">
+        <span class="newman">Newman</span><span class="peterson">Peterson</span>
+      </div>
+      <div id="note" class="clip" data-start="0" data-duration="__DURATION__" data-track-index="3">__NOTE__</div>
+    </div>
+    <script src="lib/data-thread-__MODE__.js"></script>
+    <script>window.__CFG = { sourceStart: 291, rate: __RATE__ };</script>
+    <script src="lib/thread.js"></script>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

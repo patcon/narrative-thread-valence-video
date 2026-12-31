@@ -1,0 +1,17 @@
+{
+  "name": "film",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.10.84 preview",
+    "check": "npx --yes hyperframes@0.10.84 check",
+    "render": "npx --yes hyperframes@0.10.84 render",
+    "share": "npx --yes hyperframes@0.10.84 share",
+    "build": "esbuild src/test.ts src/thread.ts src/threads.ts --bundle --format=iife --target=es2022 --outdir=lib"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "esbuild": "^0.28.2",
+    "three": "0.183.2"
+  }
+}

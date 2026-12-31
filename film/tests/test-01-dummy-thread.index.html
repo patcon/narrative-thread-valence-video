@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #05060a;
+        --ink: #e9edf5;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #thread-canvas {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+      }
+      #footage {
+        position: absolute;
+        left: 96px;
+        top: 594px;
+        width: 640px;
+        height: 360px;
+        border-radius: 10px;
+        z-index: 2;
+      }
+      #simulated-note {
+        position: absolute;
+        right: 96px;
+        top: 64px;
+        z-index: 3;
+        color: var(--ink);
+        opacity: 0.7;
+        font-family: Inter, sans-serif;
+        font-size: 26px;
+        font-weight: 400;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="10"
+      data-fps="25"
+      data-width="1920"
+      data-height="1080"
+    >
+      <canvas id="thread-canvas" width="1920" height="1080"></canvas>
+      <video
+        id="footage"
+        class="clip"
+        src="assets/test-clip.mp4"
+        data-start="0"
+        data-duration="10"
+        data-track-index="1"
+        data-has-audio="true"
+        playsinline
+      ></video>
+      <div id="simulated-note" class="clip" data-start="0" data-duration="10" data-track-index="2">
+        Test render · dummy thread
+      </div>
+    </div>
+    <script src="lib/test.js"></script>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
