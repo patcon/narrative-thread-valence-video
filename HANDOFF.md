@@ -28,7 +28,7 @@ Test renders, in `film/out/` (git-ignored; never overwrite one, use a new number
 | `test-02-real-thread-real-speed.mp4` | Real spoken thread, first 75 s of the excerpt, with sound. |
 | `test-03-real-thread-8x.mp4` | Real spoken thread, whole excerpt at 8×. |
 | `test-04-personas-1x.mp4` | Spoken thread plus four personas at 1×, at 8×. |
-| `test-05-thinking-rates.mp4` | One persona at 1×, 4×, 16×, then all four at 16×, at 10×. Its render was still running when the user stopped; if the file is missing, render it again from `film/tests/test-05-thinking-rates.json`. Nobody has watched it. |
+| `test-05-thinking-rates.mp4` | One persona at 1×, 4×, 16×, then all four at 16×, at 10×. Rendered (152 s, 68 MB). Nobody has watched it or checked its frames. |
 
 `film/lib/` (bundles and thread data) is git-ignored and rebuilt by steps 2 and 3. Tests 02 and 03 used an older single-thread data file, `lib/data-thread-stream.js`, that the current scripts no longer write; to re-render them, play the `spoken` thread alone through `tests/make.mjs`.
 
