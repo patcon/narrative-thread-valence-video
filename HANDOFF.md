@@ -1,5 +1,59 @@
 # Handoff: planning the narrative-thread video
 
+**Start here (last updated 2026-12-31, when the user stopped work).** Read this section, then `PLAN.md`. The rest of this file is the record in the order it happened: the planning interview (Q1–Q35), then the build log at the end.
+
+## Current state
+
+The planning interview is finished and the plan is in `PLAN.md`. Build steps 1 and 2 are done as tests; step 3 (the seven beats) has not started. Everything is committed on `main` except the git-ignored files: videos, embeddings, `film/lib/`, `film/out/` and `node_modules`.
+
+What works:
+
+- HyperFrames renders the egregorigami tube and glow shaders on this Mac with the footage inset, at about 2.5 s of render per second of video (draft quality).
+- The spoken narrative is embedded for real (transformers.js) and drawn as a thread coloured by speaker.
+- Four personas each have a 512-thought inner narrative, embedded and drawn as their own threads, at thinking rates 1×, 4× and 16×.
+- 100 staged valence traces exist in `data/traces.json`; no scene draws them.
+
+How to reproduce, from the repo root:
+
+1. `pnpm install`, and `pnpm install` in `film/`.
+2. `node scripts/embed.mjs stream` (53 s; its output is git-ignored), `node scripts/layout.mjs stream`, `node scripts/traces.mjs`.
+3. In `film/`: `pnpm run build`, then `node tests/make.mjs tests/<name>.json`, then `node ~/.claude/skills/hyperframes/scripts/plugin-cli.mjs render --quality draft -o out/<name>.mp4`.
+4. `film/assets/excerpt.mp4` is git-ignored. Recreate it with `ffmpeg -ss 291 -t 378 -i data/source/peterson-channel4.mp4 -c:v libx264 -crf 20 -g 25 -c:a aac -b:a 128k film/assets/excerpt.mp4`. The source MP4 is git-ignored too; the user downloaded it by hand.
+
+Test renders, in `film/out/` (git-ignored; never overwrite one, use a new numbered name):
+
+| File | What it shows |
+| --- | --- |
+| `test-01-dummy-thread.mp4` | Fake points. Only proves the shaders and inset render. |
+| `test-02-real-thread-real-speed.mp4` | Real spoken thread, first 75 s of the excerpt, with sound. |
+| `test-03-real-thread-8x.mp4` | Real spoken thread, whole excerpt at 8×. |
+| `test-04-personas-1x.mp4` | Spoken thread plus four personas at 1×, at 8×. |
+| `test-05-thinking-rates.mp4` | One persona at 1×, 4×, 16×, then all four at 16×, at 10×. Its render was still running when the user stopped; if the file is missing, render it again from `film/tests/test-05-thinking-rates.json`. Nobody has watched it. |
+
+`film/lib/` (bundles and thread data) is git-ignored and rebuilt by steps 2 and 3. Tests 02 and 03 used an older single-thread data file, `lib/data-thread-stream.js`, that the current scripts no longer write; to re-render them, play the `spoken` thread alone through `tests/make.mjs`.
+
+The user has watched tests 01–03 and was shown 04. Their only feedback so far was on test 01: a thread must not move or change colour unless real text drives it.
+
+## Open problems, most important first
+
+1. **"The shape expands" is not what the data shows.** In the fixed layout a 16× thread is about ten times longer than a 1× thread but no wider (mean radius about 1.0 against 1.2). Beat 6 of the plan depends on that claim. Try the `growing` layout, try fitting the layout on the spoken thread and 1× only and then projecting the faster threads into it (`umap.transform`), or change the claim to "the thread fills in".
+2. **At 1× the persona threads are a tangle**: 32 points each with long straight jumps. Options: show one persona at a time, or embed thoughts with a longer trailing window so consecutive points sit closer.
+3. **Thinking spans replaced spoken moments** for the thinking rate (32 spans of 8.5–18.5 s, which may cross a speaker change). The user agreed to "never crossing a change of speaker" in Q25 and has been told about the change but has not answered.
+4. **The transcript was cleaned from captions alone.** Check the doubtful speakers and wordings listed in the build log by ear, moment 13 first.
+5. **Persona blindness is by instruction only**, and the agents invented backstories. Fine for the draft; say so if asked.
+6. Visual: bloom lifts the background to dark blue and washes colours where threads cross; no captions or thought text on screen yet.
+
+## Next steps
+
+1. Get the user's reaction to tests 04 and 05, and their answer on problems 1 and 3.
+2. Write the `growing` layout (warm-started UMAP plus Procrustes; copy `liveLayout.ts` and `procrustes.ts` from `~/repos/egregorigami-exploration/src/`) and render it beside the fixed one, as agreed in Q27.
+3. Run `alone` mode (`node scripts/embed.mjs alone`, `node scripts/layout.mjs alone`) and render it for the comparison agreed in Q34.
+4. Build the scenes for beats 2–4 (canvas, trace grid and shuffle, profile cards) from `data/traces.json` and `data/profiles.json`, then assemble the seven beats and draft the narration.
+
+Working rules the user set: keep credit use low and let them watch each render before doing more; sub-agents run on Opus, not Fable; keep every test render; commit on `main` only when asked (the user asked for the commits so far); ask before any new download. The HyperFrames usage note was never sent.
+
+## How the planning started
+
 Salvaged from session `4ab1e8b9-18c3-4629-a9df-4ca0d90966cc` (2026-12-30/31), which ran out of credits during an unrelated prompt audit. The audit is left out; it changed no files.
 
 **Where it stopped:** a `/grill-with-docs` planning interview, partway through round 2. Q1–Q10 are settled. Q11–Q16 were asked but not answered. No code or script has been written. `GLOSSARY.md` holds the four terms from Q4 and is uncommitted.
@@ -376,3 +430,43 @@ Per profile, a target valence for each spoken moment (written by an Opus sub-age
 | 35 Repo and order | Everything in this repo. Order: test render, data, scenes, narration. |
 
 **The design tree is fully visited. The plan is in `PLAN.md`; work from that file.** Nothing has been built and nothing is committed. Next: the user confirms the plan, then step 1 (the ten-second test render).
+
+## Build log
+
+**Step 1, test render (started 2026-12-31, not finished).**
+
+- `film/` is a HyperFrames project (`hyperframes init film --skip-skills`). Run the CLI as `node ~/.claude/skills/hyperframes/scripts/plugin-cli.mjs <command>` from inside `film/`.
+- `film/src/pathVisuals.ts` is egregorigami's `livePathVisuals.ts` with one change: the glow's `render` takes absolute time, not a delta, so frames are a pure function of time.
+- `film/src/test.ts` draws a dummy 60-point thread (tube plus glow) from the `hf-seek` event. `pnpm run build` in `film/` bundles it to `film/lib/test.js` with esbuild.
+- `film/index.html` is the ten-second test: canvas, the footage inset (`film/assets/test-clip.mp4`, cut from 5:18 of the source, git-ignored) with audio, 25 fps.
+- `lint` passes. `check`, `snapshot` and `render` have NOT run: they need HyperFrames to download its own Chrome (chrome-headless-shell 158), and the user has to approve that download first.
+- The HyperFrames usage note (`events` command) was not sent; ask before sending.
+- Next after approval: `check --json`, `snapshot --at 1,5,9`, look at the PNGs, then `render --quality draft -o out/test.mp4` and note the render time.
+
+**Step 1 result (2026-12-31):** the test render works on this Mac. `check` passed; the user approved the Chrome download. `film/out/test.mp4` is 10 s, 1920×1080, 25 fps, with the footage's audio; it rendered in 29 s at draft quality (hardware GPU, 250 frames). Known rough edges: bloom lifts the dark background and shows faint banding; the camera framing was changed after the last snapshot and has not been looked at. The user is watching the video before any further work. Nothing in `film/` is committed. Wait for the user's go-ahead before step 2 (data), and keep credit use low: the user flagged the cost.
+
+**User rule (2026-12-31):** keep every test render. Never overwrite one; give each a new numbered name in `film/out/` (`test-01-dummy-thread.mp4`, `test-02-…`).
+
+**Step 2, first part (2026-12-31): the spoken thread is real.**
+
+- `data/moments.json`: 57 spoken moments (24 Newman, 33 Peterson), 293.1–666.7 s of the source, written by an Opus sub-agent from the captions alone. It flagged doubtful speakers at moments 2, 11, 14, 20, 23, 25, 33/34, 38, 53 and guessed wording at 10, 12, 13, 22, 26, 41, 43, 44/45. Moment 13 ("I'm not saying they should put up with it") changes meaning and should be checked by ear.
+- `scripts/embed.mjs [stream|alone]`: transformers.js, `Xenova/all-MiniLM-L12-v2`. `stream` is a sliding window of 40 words every 8 words (149 points); `alone` is one point per moment (57). Output `data/embeddings-spoken-<mode>.json`.
+- `scripts/layout.mjs [stream|alone]`: seeded UMAP to 3D, fitted once (the `fixed` layout). Output `data/layout-fixed-<mode>.json` and `film/lib/data-thread-<mode>.js`. The `growing` layout is not written yet.
+- `film/src/thread.ts`: the scene. It reads `window.__THREAD` and `window.__CFG = { sourceStart, rate }`. `film/assets/excerpt.mp4` starts at 291 s of the source.
+- `film/tests/make.sh <name> <duration> <rate> <mode> <note>` writes `film/index.html` from `tests/thread.template.html` and keeps a copy in `film/tests/`. Then `render --quality draft -o out/<name>.mp4`.
+- Renders kept in `film/out/`: `test-01-dummy-thread.mp4` (fake points), `test-02-real-thread-real-speed.mp4` (75 s, with sound), `test-03-real-thread-8x.mp4` (whole excerpt in 47 s, muted). Draft renders take about 2.4 s per second of video at real speed.
+- Seen in the frames: the thread sometimes passes behind the footage inset; bloom washes the speaker colours towards white where the thread is dense; the background is lifted to dark blue. Not fixed.
+- Not done: traces, profiles, persona thoughts, `growing` layout, `alone` render, captions at the thread's head, scenes for beats 2–7. Nothing since the first commit is committed.
+
+**Step 2, second part (2026-12-31): personas, traces, many threads.**
+
+- `data/profiles.json`: the four profiles and group sizes (32 / 30 / 22 / 16).
+- `data/spans.json`: 32 thinking spans of 8.5–18.5 s, made by merging consecutive moments until at least 8 s. This replaces "per spoken moment" for thinking rate, because 16 of the 57 moments are under 3 s. A span may cross a change of speaker. (`data/work/spans.txt` is the same as plain text.)
+- `data/thoughts-<persona>.json`: one Opus sub-agent per persona, briefed by `data/work/persona-brief.md`. Each span has a `valence` and exactly 16 thoughts. The rates are nested: 1× is thought 1 of each span, 4× is thoughts 1–4, 16× is all. Thoughts 5–16 relate back to earlier parts of the conversation. Each agent saw the whole excerpt and was told not to use anything said after the current span, so the blindness is by instruction, not enforced. The agents invented backstories (named colleagues, family) to make the thoughts concrete.
+- `scripts/embed.mjs [stream|alone]` now embeds every thread into `data/embeddings-<mode>.json`: `spoken`, plus `<persona>@<rate>` for 4 personas × 3 rates (13 threads, 2,837 points; 53 s). In `stream` mode a thought is embedded with the trailing 40 words of its own stream. Thoughts are spread evenly across their span's time.
+- `scripts/layout.mjs [stream|alone]` fits one UMAP on all 2,837 points (7 s). Output `data/layout-fixed-<mode>.json` and `film/lib/data-threads-<mode>.js`. Only `stream` has been run.
+- `scripts/traces.mjs` writes `data/traces.json`: 100 staged traces at 1 s steps, each the profile's valence curve with its own sensitivity, lag and noise, shuffled. No scene uses it yet.
+- `film/src/threads.ts`: scene for many threads. `window.__CFG.segments` says which threads play over which timeline seconds and at what speed. `film/tests/make.mjs tests/<name>.json` writes `index.html` from a spec. HyperFrames caps playback rate at 10.
+- Renders: `test-04-personas-1x.mp4` (spoken plus four personas at 1×, 8× speed). `test-05-thinking-rates.mp4` (one persona at 1×, 4×, 16×, then all four at 16×, 10× speed) was started in the background.
+- Findings: (1) in the fixed layout the 16× threads do not spread wider than the 1× ones (mean radius about 1.0 against 1.2); they get about ten times longer and denser in the same space. So "the shape expands" is not what this layout shows. (2) At 1× a persona's thread is 32 points with long straight jumps, so four of them read as a tangle.
+- Not done: `growing` layout, `alone` renders, captions and thought text on screen, scenes for beats 2–4 and 7, narration. Nothing since the first commit is committed.

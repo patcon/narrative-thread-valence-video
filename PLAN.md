@@ -1,6 +1,6 @@
 # Plan: the narrative-thread video
 
-Written 2026-12-31 from the planning interview recorded in `HANDOFF.md` (Q1–Q35). Terms are defined in `GLOSSARY.md`; use them exactly. Nothing below has been built yet.
+Written 2026-12-31 from the planning interview recorded in `HANDOFF.md` (Q1–Q35). Terms are defined in `GLOSSARY.md`; use them exactly. For what has been built since, and what went differently, read the "Current state" and "Open problems" sections at the top of `HANDOFF.md`.
 
 ## What we are making
 
