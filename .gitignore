@@ -1,3 +1,4 @@
 node_modules/
 data/source/*.mp4
 data/embeddings-*.json
+.DS_Store

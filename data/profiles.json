@@ -1,25 +1,25 @@
 [
   {
     "id": "with-her",
-    "name": "With her",
+    "name": "Newman's supporters",
     "size": 32,
     "profile": "Pushed away by most of what Peterson says, and drawn in when Newman challenges him. Hears his statistics as a sophisticated excuse for the way things are. Cares about fairness for women at work and sees Newman as asking what needs asking."
   },
   {
     "id": "with-him",
-    "name": "With him",
+    "name": "Peterson's supporters",
     "size": 30,
     "profile": "Drawn in by Peterson, and pushed away each time Newman restates his words as something he did not say. Values precision and personal responsibility. Sees the interview as a hostile journalist failing to trap a careful thinker."
   },
   {
     "id": "follows-the-data",
-    "name": "Left, but follows the data",
+    "name": "Evidence-minded progressives",
     "size": 22,
     "profile": "Politically on the left and wants the pay gap closed, but trained to respect evidence. Pushed away when Peterson says the gap does not exist. Drawn in, somewhat against their will, by the multivariate argument, by his admission that prejudice is real, and by the negotiation coaching. Increasingly annoyed by Newman's restatements because they waste a chance to pin him down properly."
   },
   {
     "id": "lives-it",
-    "name": "Lives it",
+    "name": "Women weighing career and family",
     "size": 16,
     "profile": "A working woman in her thirties for whom this is not abstract. Mostly unmoved by the statistics either way. Pushed away by the generalisation that women are agreeable, which feels like being told who she is. Strongly drawn in when Peterson describes the squeeze between career and family around thirty, because that is her life."
   }

@@ -1,0 +1,128 @@
+0.0 Peterson's claim that whole university disciplines are hostile to men is huge, and I want to see the evidence.
+0.1 In university seminars I met a few people who might have been hostile to men.
+0.2 A few people hostile to men is a long way from an entire university discipline being hostile.
+0.3 How would you even measure hostility to men across an academic field, by syllabus or by survey?
+1.0 Peterson uses postmodern neo-Marxist as a label instead of making an argument against feminist scholarship.
+1.1 Postmodernism and Marxism spent decades disagreeing with each other, so Peterson gluing them together is sloppy.
+1.2 The idea Peterson is mocking, that Western institutions favoured men over women, is hardly a wild theory.
+1.3 Women couldn't get a mortgage alone within my mother's lifetime, which is historical evidence that institutions favoured men.
+2.0 Newman gives a gender pay gap figure of just over nine percent, something we can actually examine.
+2.1 I know the nine percent gender pay gap figure, and its statistical definition needs to be stated straight away.
+2.2 Whether the nine percent pay gap covers only full-time workers or everyone changes the answer a lot.
+2.3 If part-time workers are included the gender pay gap is much bigger, and that's a story in itself.
+3.0 Only seven women running the top hundred FTSE companies is a damning number, however you slice it.
+3.1 The BBC women are paid less than men for the same job, which is the strongest case of pay discrimination.
+3.2 Newman has put three different problems about women and work into one bag.
+3.3 Unequal pay for equal work, the median pay gap and the number of women in boardrooms each need their own evidence.
+4.0 Peterson actually said the gender pay gap doesn't exist, and it makes me angry.
+4.1 Adjusting for other variables can shrink the gender pay gap, but shrinking isn't vanishing.
+4.2 The adjusted pay gap studies I know mostly still leave an unexplained gap between men and women.
+4.3 Explaining the pay gap statistically doesn't make it fair, which Peterson must know.
+5.0 Annoyingly, Peterson is correct that you never stop at one variable when analysing the pay gap.
+5.1 Peterson has just said gender is one of the reasons for the pay gap, contradicting his claim that it doesn't exist.
+5.2 Peterson has quietly changed from saying the pay gap doesn't exist to saying it exists for several reasons.
+5.3 That the pay gap has several causes is a far better claim, and I wish Peterson had opened with it.
+6.0 Breaking the pay gap down by age, occupation and other factors is exactly how I'd want it analysed.
+6.1 Age and occupation are obvious pay gap factors, and the gap does look very different across both.
+6.2 Interest and personality are slippery pay gap factors, because society shapes women's interests before anyone measures them.
+6.3 If you control for occupation you might be controlling away the very pay discrimination you're looking for.
+7.0 Peterson didn't say women not reaching the top doesn't matter, and Newman's misquote gives him an easy escape.
+7.1 Peterson was listing statistical variables behind the pay gap, and Newman heard an uncaring attitude instead.
+7.2 There's a real question buried in Newman's misquote, about which women get to the top jobs.
+7.3 Women's lack of seniority is a cause of the pay gap and also a symptom of discrimination.
+8.0 Peterson says women not getting to the top does matter, and I'm oddly relieved to hear it.
+8.1 Peterson saying he's not saying women's position doesn't matter is a lukewarm way to care about it.
+8.2 Newman's next question is better, why women should put up with the reasons for the pay gap.
+8.3 Explaining a cause of the pay gap has never been the same as accepting the pay gap.
+9.0 Peterson says it's wrong that the pay gap is only due to sex, and I can't honestly disagree.
+9.1 Nobody in the studio claimed that the pay gap was only due to sex.
+9.2 Newman gave Peterson a pay gap figure, and he's refuting a claim about sex discrimination she never quite made.
+9.3 Newman and Peterson are both arguing about the pay gap with an imaginary opponent.
+10.0 Peterson saying there's no doubt about pay gap analyses is not how careful people talk about regression results.
+10.1 Multivariate pay gap studies have been done, and they disagree about the size of the unexplained gap.
+10.2 Newman says she's not saying why the pay gap exists, and I despair at her giving up that point.
+10.3 Why the pay gap exists is the whole question, and Newman has just conceded it to Peterson.
+11.0 Peterson is right that you have to say why the pay gap exists, and I hate how quickly I agreed.
+11.1 An average gender pay gap of nine percent doesn't mean each individual woman is paid nine percent less.
+11.2 Newman keeps sliding from the average pay of women to one woman's pay, which is a basic statistical mistake.
+11.3 Peterson saying the pay gap is not necessarily unfair sounds cold when you've been the underpaid person.
+12.0 Peterson gives a proper mechanism for the pay gap, that agreeable people earn less for the same job.
+12.1 I know the research on agreeableness and earnings a little, and it finds roughly what Peterson says.
+12.2 I am agreeable myself, and I've politely accepted some insulting salary offers.
+12.3 Peterson's point about agreeable people earning less affects me emotionally before I can check it.
+13.0 Newman's objection that agreeable women is a vast generalization is wrong, because average differences are generalizations by design.
+13.1 Newman's own nine percent pay gap is a generalization about women too, and I'm glad she uses it.
+13.2 Newman can't defend the average pay gap and sneer at average differences in agreeableness.
+13.3 Newman could have asked Peterson why politeness and agreeableness get punished with lower pay at all.
+14.0 Peterson finally puts a size on the effect of agreeableness on salary, a modest five percent of the variance.
+14.1 Peterson saying agreeableness explains maybe five percent is how an honest statistical estimate sounds.
+14.2 I trust Peterson more for shrinking his agreeableness example than for all his earlier certainty about the pay gap.
+14.3 Peterson admits agreeableness is one component of salary, not the whole explanation of the pay gap.
+15.0 Peterson said there is no doubt that prejudice against women affects pay, and I actually sit up.
+15.1 I've been waiting for Peterson to admit prejudice since he told us the pay gap didn't exist.
+15.2 Peterson volunteered that prejudice is a factor in pay without being asked.
+15.3 If prejudice is one of the factors in the pay gap, then we're only arguing about how much.
+16.0 Newman caught Peterson, he did deny the pay gap at the beginning, and I remembered that too.
+16.1 Newman is quoting Peterson's actual sentence denying the pay gap, not one she's made up for him.
+16.2 Newman drops Peterson's denial of the pay gap and swerves into advice about women asking for raises.
+16.3 Peterson had just admitted prejudice affects pay, and Newman ignored the admission.
+17.0 Peterson is wrong about what he said, he did say the pay gap doesn't exist, and I heard him.
+17.1 Peterson claims to be very careful with his words just after being careless about the pay gap.
+17.2 Peterson denying the pay gap is because of gender contradicts him listing gender as one of its causes.
+17.3 Peterson has called gender one of the reasons for the pay gap, then one of eighteen factors, and now no factor.
+18.0 Newman has turned agreeableness, one reason in twenty for the pay gap, into the only reason again.
+18.1 Peterson said agreeableness explains five percent of pay variance, and Newman treats it as explaining everything.
+18.2 Peterson did just say the pay gap is not because of gender, so Newman's bad summary is half his fault.
+18.3 Newman could have asked Peterson how denying gender causes the pay gap fits with admitting prejudice.
+19.0 Peterson gives assertiveness training as a clinical psychologist, so he has actually worked with underpaid women.
+19.1 Peterson helping women become assertive is better than quoting a trait score, because he's tried to do something.
+19.2 Peterson says women do ask for pay rises all the time, which kills the idea that women simply won't.
+19.3 Newman assumed women just don't ask for pay rises, and Peterson defended them, which I didn't expect.
+20.0 Needing assertiveness training being third after anxiety and depression is more common than I would have guessed.
+20.1 I believe many people need assertiveness training, because half the people I know can't say no to a manager.
+20.2 Peterson is only estimating how common assertiveness training is, and I don't mind that.
+20.3 It makes me sad that so many people need training to be assertive.
+21.0 Peterson calls his women clients extraordinarily competent, and there's real respect in his voice.
+21.1 Peterson isn't saying his women clients were paid less because they were worth less.
+21.2 Peterson is admitting that extraordinarily competent women were being underpaid.
+21.3 Peterson admitting competent women were underpaid is close to what Newman has been trying to get him to say.
+22.0 Peterson's women clients tripled their wages, I want that for myself, and I want to see the data.
+22.1 Peterson is right that raises take continual pushing, because one brave conversation never fixed anybody's salary.
+22.2 Five years of pushing for higher wages sounds exhausting, and it also sounds true.
+22.3 I'm thinking about my own salary, and how rarely I've pushed for a raise.
+23.0 Newman is wrong that eliminating the pay gap is all that radical feminists are asking for.
+23.1 Many radical feminists want the whole social and economic system torn up, not just equal pay.
+23.2 Newman is oversimplifying feminists, my own side, as inaccurately as Peterson does.
+23.3 Newman's question of whether Peterson would be happy if the pay gap closed is a good one.
+24.0 Peterson saying it depends how the pay gap is eliminated is a fair answer, and also a very convenient one.
+24.1 I'd also thought the pay gap could be closed by cutting men's wages, so I can't be outraged at Peterson.
+24.2 How the pay gap is measured matters, because it can vanish on paper and nowhere else.
+24.3 Companies outsource their low-paid cleaners and their gender pay gap figures improve overnight.
+25.0 Peterson's phrase about women's own interests makes me suspicious and I listen for the catch.
+25.1 Appeals to women's own interests have been used to keep women out of things for centuries.
+25.2 Protecting women's own interests could mean something decent, like not forcing every woman into one career pattern.
+25.3 Peterson hasn't finished explaining women's own interests, so I don't know if he means it kindly or not.
+26.0 I don't trust Peterson saying women are choosing lower-paid work, though the word choosing isn't empty.
+26.1 I chose lower-paid work myself, and I'd be insulted if someone called my choice false consciousness.
+26.2 I chose my lower-paid job knowing which jobs would let me leave by five.
+26.3 A woman's career choice made from a bad set of options is still partly caused by the options.
+27.0 Peterson says women can choose not to have children, and it's so obviously true that Newman's question collapses.
+27.1 Nobody in the interview was proposing to take away women's right not to have children.
+27.2 Newman asked about women's right to choose, the one version of the question Peterson could simply agree with.
+27.3 The better question is what a woman pays for choosing between career and children, whichever way she chooses.
+28.0 Peterson saying weak partners make women miserable is a nasty little phrase.
+28.1 Newman pushed Peterson by misquoting him again, and his remark about weak partners fell out.
+28.2 Peterson is right that he hadn't said in this interview that women are unhappy without children.
+28.3 Peterson's remark about weak partners is worse than Newman's misquote, and he doesn't seem to notice.
+29.0 I know the career and family crisis women have between twenty-eight and thirty-two, I've stayed up late with it.
+29.1 Peterson is hedging, but he isn't wrong about the age when women face a career and family crisis.
+29.2 Half my friends had the same conversation about career and family around the age of thirty.
+29.3 The conversation among my friends was always about whether to go for the promotion or wait and have children.
+30.0 Biology does put a clock on women's lives, and I dislike agreeing with Peterson about it.
+30.1 Women's biological clock only becomes a pay penalty when workplaces ignore it.
+30.2 Promotions pile up in the same years women have children, and employers designed it that way.
+30.3 Peterson says the crisis is partly due to women's shorter timeframe, and partly is the honest version of him.
+31.0 The stress women feel at the end of their twenties is true, and Peterson says it with some sympathy.
+31.1 Peterson's deadline of thirty-five is blunter than the fertility data, which slopes rather than drops.
+31.2 Peterson admits men aren't pressured to grow up, which is half the problem for women.
+31.3 If men were pressured to grow up, women might not have to organise career and family alone.
