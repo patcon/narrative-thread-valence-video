@@ -25,10 +25,10 @@ Back-fill later: real clustering on the traces, profiling as a blind test (it se
 
 ## The four profiles
 
-- **With her**: pushed away by most of what Peterson says, drawn in when Newman challenges him.
-- **With him**: drawn in by Peterson, pushed away each time Newman restates him.
-- **Left, but follows the data**: pushed away at "doesn't exist", drawn in at "multivariate", "there is prejudice" and the negotiation coaching, increasingly annoyed by the restatements.
-- **Lives it**: mostly flat on the statistics, pushed away by the agreeableness generalisation, strongly drawn in at the career-and-family squeeze.
+- **Newman's supporters**: pushed away by most of what Peterson says, drawn in when Newman challenges him.
+- **Peterson's supporters**: drawn in by Peterson, pushed away each time Newman restates him.
+- **Evidence-minded progressives**: pushed away at "doesn't exist", drawn in at "multivariate", "there is prejudice" and the negotiation coaching, increasingly annoyed by the restatements.
+- **Women weighing career and family**: mostly flat on the statistics, pushed away by the agreeableness generalisation, strongly drawn in at the career-and-family squeeze.
 
 Group sizes are uneven, such as 32 / 30 / 22 / 16.
 
@@ -41,7 +41,7 @@ Beats 5 and 6 get about half the running time.
 3. **Groups**: the traces appear as a grid in random order, then shuffle into groups.
 4. **Profile, then persona**: each group's reactions become a profile, then a persona.
 5. **Inner narratives**: each persona listens, and its inner narrative grows as a thread beside the spoken one.
-6. **Faster thinkers**: "Left, but follows the data" goes to 4× and 16× alone, so the extra thoughts can be read. Then all four at 16× in a final wide shot.
+6. **Faster thinkers**: "Evidence-minded progressives" goes to 4× and 16× alone, so the extra thoughts can be read. Then all four at 16× in a final wide shot.
 7. **Close**: the open question. What happens when the listeners following our broadcasts aren't human-speed?
 
 After beat 1, footage and thread run at about 8×, slowing to real speed for two or three moments where the groups diverge. The narration sits over the interview audio, which is ducked.

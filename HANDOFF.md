@@ -4,7 +4,7 @@
 
 ## Current state
 
-The planning interview is finished and the plan is in `PLAN.md`. Build steps 1 and 2 are done as tests; step 3 (the seven beats) has not started. Everything is committed on `main` except the git-ignored files: videos, embeddings, `film/lib/`, `film/out/` and `node_modules`.
+The planning interview is finished and the plan is in `PLAN.md`. Build steps 1 and 2 are done as tests; step 3 (the seven beats) has not started. The project is public at `patcon/narrative-thread-valence-video`; the viewer is on its GitHub Pages site (branch `gh-pages`, built by `scripts/publish-viewer.sh`) without the footage, which is not public. Git ignores these files: videos, embeddings, `film/lib/`, `film/out/` and `node_modules`.
 
 What works:
 
@@ -29,10 +29,34 @@ Test renders, in `film/out/` (git-ignored; never overwrite one, use a new number
 | `test-03-real-thread-8x.mp4` | Real spoken thread, whole excerpt at 8×. |
 | `test-04-personas-1x.mp4` | Spoken thread plus four personas at 1×, at 8×. |
 | `test-05-thinking-rates.mp4` | One persona at 1×, 4×, 16×, then all four at 16×, at 10×. Rendered (152 s, 68 MB). Nobody has watched it or checked its frames. |
+| `test-06-personas-1x-faint.mp4` | Test 04 again with faint inner narratives, scrolling transcript, new group names and generated sound. |
+| `test-08-personas-1x-turn-notes.mp4` | Test 06 with a note only when the speaker changes (one fixed pitch each) and no thought ticks. The user found test 06's notes unclear and noisy. |
+| `test-09-closing-wipe.mp4` | Test 08 plus a 17 s ending: footage fades, threads centre, and a line wipes 1× → 4× → 16×. New colours: Newman deeper orange, the career-and-family group white (was yellow, too close to Newman). |
+| `test-10-thought-lanes.mp4` | Test 09 in a new layout: footage above the spoken transcript at bottom left, and beside it one lane of thoughts per group streaming right to left (4, 8, then 16 rows in the wipe). Sparkles now appear at the growing tip instead of stretching. |
+| `test-11-replay-wipe.mp4` | Test 10 with the last 112 s of the conversation rewound and replayed behind the wipe, so the threads grow while the line sweeps; "(simulated)" labels; inner threads slightly more solid (0.32 / 0.24 / 0.10). |
+| `test-12-gear-up.mp4` | Test 11 opening at normal speed with the voices (10 s), then gearing up to 8× over 8 s at constant pitch while the voices sink to a murmur. 78 s long. |
+| `test-13-colour-glow.mp4` | Test 12 with a glow that keeps its colour: brightness is compressed without changing hue, threads with more thoughts are drawn fainter automatically (`thin` in `threadScene.ts`), and the career-and-family group is lime instead of white. Still the old map. **Rejected by the user:** the thinning plus the colour pass left the inner threads almost invisible in the wipe. The code for it is removed. |
+| `test-14-final.mp4` | The user's "final render": test 12 exactly (glow, colours, opacities, sound, pacing) on the new `unnamed` map, with all 2,048 thoughts spelled out for embedding. Rendered at delivery quality. |
+
+There is no test 07 video: its spec (`tests/test-07-thinking-rates-faint.json`) was stopped mid-render because the wipe in test 09 makes the same comparison faster.
+
+**Viewer:** open `film/viewer.html` directly in a browser (after `pnpm run build`). Drag orbits, scroll zooms, shift-drag pans. "Copy camera" gives JSON that goes in a test spec as `"camera"`, for the whole spec or one segment. It draws with the same `src/threadScene.ts` as the renders. It plays none of the generated sound.
+
+**Test specs** also take `"inner"`, the opacity of the inner narratives. The spoken thread is always drawn on top of them. Run `node tests/sound.mjs tests/<name>.json` before `tests/make.mjs` to give a render its generated sound: a soft bed, a note at each change of speaker, and with `"ticks": true` a high tick per thought. The sound was measured (-17 LUFS), never heard by Claude.
+
+**Gear-up:** `"ramp": { "hold": 10, "seconds": 8 }` on a spec's only segment; the maths is in `src/pace.ts`. Run `node tests/footage.mjs`, then `tests/sound.mjs`, then `tests/make.mjs` on the spec.
+
+**Closing wipe:** `"finale"` in a spec; timing in `tests/finale.mjs`, picture in `src/wipe.ts`. The camera frames all threads whether shown or not, so the spoken thread stays on the same pixels when the thinking rate changes (the user asked for this).
+
+**Layout and growth since test 10:** thought lanes are `src/ticker.ts`; threads are `src/growingThread.ts`, built once along the finished curve and uncovered, so nothing already drawn moves. Rebuilding an older spec gives the new layout, not the one in its video.
+
+**Group names (renamed 2026-12-31, the user found the old ones vague; ids are unchanged):** With her → Newman's supporters; With him → Peterson's supporters; Left, but follows the data → Evidence-minded progressives; Lives it → Women weighing career and family. The user has not confirmed the new names. On screen they are "listener groups" (the user's choice). The log below uses the old names.
+
+**Open:** the user wants stock music as well as the generated sound. None is added: the `media-use` skill is not installed here, and a download needs their go-ahead.
 
 `film/lib/` (bundles and thread data) is git-ignored and rebuilt by steps 2 and 3. Tests 02 and 03 used an older single-thread data file, `lib/data-thread-stream.js`, that the current scripts no longer write; to re-render them, play the `spoken` thread alone through `tests/make.mjs`.
 
-The user has watched tests 01–03 and was shown 04. Their only feedback so far was on test 01: a thread must not move or change colour unless real text drives it.
+Feedback so far: on test 01, a thread must not move or change colour unless real text drives it; on tests 04 and 05, the inner narratives hid the spoken one (hence 06 onwards).
 
 ## Open problems, most important first
 
@@ -41,11 +65,19 @@ The user has watched tests 01–03 and was shown 04. Their only feedback so far 
 3. **Thinking spans replaced spoken moments** for the thinking rate (32 spans of 8.5–18.5 s, which may cross a speaker change). The user agreed to "never crossing a change of speaker" in Q25 and has been told about the change but has not answered.
 4. **The transcript was cleaned from captions alone.** Check the doubtful speakers and wordings listed in the build log by ear, moment 13 first.
 5. **Persona blindness is by instruction only**, and the agents invented backstories. Fine for the draft; say so if asked.
-6. Visual: bloom lifts the background to dark blue and washes colours where threads cross; no captions or thought text on screen yet.
+6. Visual: bloom lifts the background to dark blue and washes colours where threads cross; no thought text on screen yet.
+
+## Open question: what the thoughts are embedded with
+
+Asked by the user on 2026-12-31. Inner thoughts are embedded with the last 40 words of their own stream and none of the spoken text; about 80% contain a pronoun. Measured on the 4× thoughts (rank of the moment being reacted to, then mean similarity between groups): current 81%, 0.37; thought alone 68%, 0.24; last 20 spoken words + thought 97%, 0.78; last 40, 99%, 0.89. Adding spoken text makes the groups nearly identical. Claude proposed hidden, spelled-out versions of the thoughts for embedding only, starting with the 512 used at 1× and 4×. The user agreed.
+
+**Result:** the spelled-out thoughts are in `data/expanded/<persona>.txt`; `scripts/embed.mjs expanded` and `scripts/layout.mjs expanded` use them (display text is unchanged). Against a baseline map from the same thoughts (`before4`), over 5 layout seeds: distance from a thought to its moment, relative to a random moment, 0.447 → 0.416; distance between groups at the same moment, relative to other moments, 0.340 → 0.290. Every seed agreed, but the gain is small. The videos still use the old map (`stream`). Compare in the viewer with `?map=before4` and `?map=expanded`. The expanded map was rotated onto the baseline by a throwaway script, so rerunning `layout.mjs expanded` gives the same shape in another orientation. The 1,536 thoughts used only at 16× are not rewritten.
+
+**Without the speakers' names (mode `unnamed`, he and she instead of Peterson and Newman): clearly better.** Same measures over the same 5 seeds: 0.301 to its moment, 0.232 between groups, against 0.447 and 0.340 at the start. View it with `?map=unnamed`. The 16× thoughts are now rewritten too (`data/expanded/<persona>-16x.txt`, 384 lines each, no names), so this mode covers all rates and the viewer opens it by default (`?map=stream` for the old one). On the full maps, one seed, thought to its moment, old → new: 1× 0.52 → 0.30, 4× 0.51 → 0.23, 16× 0.67 → 0.28; between groups: 0.40 → 0.23, 0.36 → 0.20, 0.56 → 0.23. The groups now hug the spoken thread, so the shape is more compact. The layout was rotated onto the old map by a one-off script, so re-running `scripts/layout.mjs unnamed` gives a differently turned map.
 
 ## Next steps
 
-1. Get the user's reaction to tests 04 and 05, and their answer on problems 1 and 3.
+1. Get the user's reaction to test 14, and their answer on problems 1 and 3.
 2. Write the `growing` layout (warm-started UMAP plus Procrustes; copy `liveLayout.ts` and `procrustes.ts` from `~/repos/egregorigami-exploration/src/`) and render it beside the fixed one, as agreed in Q27.
 3. Run `alone` mode (`node scripts/embed.mjs alone`, `node scripts/layout.mjs alone`) and render it for the comparison agreed in Q34.
 4. Build the scenes for beats 2–4 (canvas, trace grid and shuffle, profile cards) from `data/traces.json` and `data/profiles.json`, then assemble the seven beats and draft the narration.
